@@ -1,7 +1,7 @@
-const express = require('express');
-const dotenv = require('dotenv');
-const { connectDB } = require('./config/db');
-const jobRoutes = require('./routes/jobRoutes');
+import express from 'express';
+import dotenv from 'dotenv';
+import { connectDB } from './config/db.js';
+import AuthRoutes from './routes/auth.js'; 
 
 dotenv.config();
 const app = express();
@@ -9,11 +9,7 @@ app.use(express.json());
 
 const PORT = process.env.PORT || 3000;
 
-app.get('/', (req, res) => {
-    res.send('Job Tracker API is running...');
-});
-
-app.use('/api/jobs', jobRoutes);
+app.use('/api', AuthRoutes);
 
 connectDB().then(() => {
     app.listen(PORT, () => {
