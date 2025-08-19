@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
-import "../styles/Auth.css";
+import { useNavigate } from 'react-router-dom';
+
 
 const Login = () => {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [message, setMessage] = useState('');
+    const navigate = useNavigate();
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -19,7 +21,9 @@ const Login = () => {
             const data = await res.json();
             if(res.ok) {
                 setMessage(('Login Successful!'));
-                console.log('Token:', data.token);
+                console.log('Token:', data);
+
+                navigate("/dashboard");
             } else {
                 setMessage(data.error || 'Login Failed');
             }

@@ -4,15 +4,13 @@ dotenv.config();
 
 export const AuthMiddleware = (req, res, next) => {
     try {
-        const AuthHeader = req.headers.authorization;
+        const token = req.cookies.token;
 
-        if(!AuthHeader || !AuthHeader.startsWith('Bearer ')) {
+        if(!token) {
             return res.status(401).json({ message: 'No token provided' });
         }
 
-        const token = AuthHeader.split(" ")[1];
         const decoded = jwt.verify(token, process.env.JWT_SECRET);
-
         req.user = decoded;
         next();
     } catch (error) {

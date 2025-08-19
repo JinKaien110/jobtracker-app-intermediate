@@ -24,7 +24,7 @@ export const loginUser = async (req, res) => {
         }
 
         const token = jwt.sign(
-            { id: user._id.toString(), email: user.email },
+            { id: user._id, email: user.email },
             process.env.JWT_SECRET,
             { expiresIn: '1h' }
         );
@@ -39,7 +39,7 @@ export const loginUser = async (req, res) => {
         res.status(200).json({ 
             message: 'Login successful',
             user: {
-                id: user._id.toString(),
+                id: user._id,
                 email: user.email,
                 name: user.name
             }
@@ -73,5 +73,18 @@ export const registerUser = async (req, res) => {
     } catch (error) {
         console.log(error);
         return res.status(500).json({ message: 'Registration Failed', error: error.message });
+    }
+}
+
+export const Me = async (req, res) => {
+    try {
+        const user = await findUserByEmail(req.user.email);
+        if(!user) return res.status(401).json({ message: "User not found" });
+        const { password, ...safeUser } = user;
+        
+        res.json({ user: safeUser});
+    } catch (error) {
+        console.log(error);
+        return res.status(500).json({ message: "Failed fetching Me", error: error.message });
     }
 }

@@ -1,53 +1,132 @@
-/* Make the background gradient cover the full viewport */
-body, html {
-    margin: 0;
-    padding: 0;
-    height: 100%;
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Reset default spacing & ensure consistent sizing */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-/* Fullscreen background */
-.auth-background {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: linear-gradient(135deg, #4f46e5, #3b82f6);
-    background-size: cover;
+html, body {
+  height: 100%;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
 }
 
-/* Form container */
+/* Page background */
 .auth-container {
-    background-color: rgba(255, 255, 255, 0.9);
-    padding: 2rem;
-    border-radius: 12px;
-    box-shadow: 0px 4px 20px rgba(0,0,0,0.15);
-    max-width: 400px;
-    width: 90%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #0d0d0d, #272626, #535151);
+
+
+  padding: 1rem;
 }
 
-/* Inputs */
-.auth-container input {
-    width: 100%;
-    padding: 10px;
-    margin: 10px 0;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    font-size: 1rem;
+/* Form card */
+.auth-form {
+  background-color: rgba(38, 38, 38, 0.95);
+  padding: 2.5rem;
+  border-radius: 16px;
+  box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.5);
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.auth-form:hover {
+  transform: translateY(-4px);
+  box-shadow: 0px 12px 32px rgba(0, 0, 0, 0.25);
+}
+
+/* Title */
+.auth-title {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-size: 1.8rem;
+  color: #f3f4f6; /* Light gray for contrast on dark background */
+}
+
+.auth-subtitle {
+    color: #f3f4f6;
+}
+
+/* Input fields */
+.auth-input {
+  width: 100%;
+  padding: 12px;
+  margin: 0.75rem 0;
+  background-color: #1f1f1f; /* Matte dark background */
+  color: #f9fafb; /* White text */
+  border: 1px solid #333; /* Subtle border */
+  border-radius: 8px;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.auth-input::placeholder {
+  color: #9ca3af; /* Soft gray placeholder */
+}
+
+.auth-input:focus {
+  border-color: #555;
+  box-shadow: 0 0 0 3px rgba(200, 200, 200, 0.2);
+  background-color: #262626;
 }
 
 /* Button */
-.auth-container button {
-    width: 100%;
-    background-color: #3b82f6;
-    color: white;
-    padding: 10px;
-    border: none;
-    border-radius: 6px;
-    font-size: 1rem;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
+.auth-button {
+  width: 100%;
+  background: linear-gradient(135deg, #2b2b2b, #1f1f1f); /* Matte gradient */
+  color: #f9fafb;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
 }
 
-.auth-container button:hover {
-    background-color: #2563eb;
+.auth-button:hover {
+  background: linear-gradient(135deg, #3a3a3a, #2b2b2b);
+  transform: translateY(-2px);
+}
+
+.auth-button:active {
+  transform: translateY(0);
+}
+
+/* Optional message text */
+.auth-message {
+  text-align: center;
+  color: #d1d5db;
+  margin-top: 1rem;
+}
+
+
+.auth-message.error {
+  color: #dc2626;
+}
+
+.auth-message.success {
+  color: #16a34a;
+}
+
+/* Mobile friendly */
+@media (max-width: 480px) {
+  .auth-form {
+    padding: 1.5rem;
+    border-radius: 12px;
+  }
+  .auth-title {
+    font-size: 1.5rem;
+  }
 }

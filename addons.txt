@@ -1,0 +1,94 @@
+📌 Applicant Dashboard Contents
+1. Welcome & Quick Summary
+
+Greeting with name (e.g., "Hi Alex, here’s your job hunt overview")
+
+Summary stats:
+
+Total applications
+
+Applications in each stage (Applied, Interview, Offer, Rejected)
+
+Upcoming interviews or deadlines
+
+2. Job Application Tracker
+
+Kanban Pipeline View (columns like Applied → Interview → Offer → Hired)
+or
+
+List/Table View with:
+
+Job title
+
+Company
+
+Application date
+
+Current status
+
+Quick action buttons (View, Edit, Move stage)
+
+3. Upcoming Events & Deadlines
+
+Calendar or timeline for:
+
+Interview dates
+
+Application follow-up reminders
+
+Offer acceptance deadlines
+
+4. Recent Activity Feed
+
+Updates like:
+
+“Interview scheduled for Software Engineer at Google”
+
+“Status changed to Offer for Data Analyst at Amazon”
+
+“Reminder: Follow up with recruiter tomorrow”
+
+5. Saved Jobs & Recommendations
+
+Saved Jobs: Roles the applicant is interested in but hasn’t applied to yet
+
+AI / System Recommendations: Suggested jobs based on profile and search history
+
+6. Notes & Attachments
+
+Personal notes per job (interview tips, recruiter name, impressions)
+
+Attach files like tailored resumes, cover letters, or recruiter email threads
+
+7. Analytics & Insights
+
+Status breakdown chart (pie or bar graph)
+
+Average response time from companies
+
+Percentage of applications that progress to interview
+
+Salary trends for saved/applied jobs
+
+8. Quick Actions
+
+Add new application
+
+Upload/update resume
+
+Create cover letter
+
+Export application list (CSV/PDF)
+
+/** 
+* Paste one or more documents here
+*/
+{
+  "userId": "68a20fb129300fc5a223edec",
+  "company": "Google",
+  "position": "Software Engineer",
+  "status": "applied",
+  "interviewDate": "2025-08-25T10:00:00Z",
+  "deadline": "2025-08-20T23:59:59Z",
+  "email": "asd@gmail.com"
+}

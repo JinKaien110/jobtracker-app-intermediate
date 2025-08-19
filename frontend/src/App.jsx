@@ -1,10 +1,11 @@
 import React, { useState } from 'react'
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
 import Login from './pages/login.jsx'
 import Register from './pages/register.jsx';
+import "./styles/Auth.css";
+import Layout from "./components/Layout.jsx";
+
+import Dashboard from './pages/dashboard.jsx';
 
 function App() {
   return (
@@ -12,6 +13,10 @@ function App() {
       <Routes>
         <Route path="/register" element={<Register />} />
         <Route path="/" element={<Login />} />
+
+        <Route element={<Layout />}>
+          <Route path='/dashboard' element={<Dashboard />} />
+        </Route>
       </Routes>
     </Router>
   );
